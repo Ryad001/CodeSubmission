@@ -64,32 +64,38 @@ const QUIZZES = {
   },
 
   9: {
-    title: "Number Systems and ASCII",
-    graded: 15,
+    title: "AP CSP Final Exam: Variables, Expressions, Swaps and Booleans",
+    graded: 18,
     questions: [
-  // Images & Pixels (slides 4, 5, 7, 8, 9, 12, 13)
-  ["What is a pixel?", ["A type of file", "The smallest square of colour in an image", "A kind of screen", "A binary number"], 1],
-  ["An image is made of a grid of rows and columns. What is each square in the grid called?", ["A byte", "A bit", "A pixel", "A wave"], 2],
-  ["In the 8 × 8 heart image, what does a 1 mean?", ["A background pixel", "A coloured pixel", "An empty row", "An error"], 1],
-  ["This 8 × 8 heart image is stored as 0s and 1s:\n01100110\n11111111\n11111111\n11111111\n01111110\n00111100\n00011000\n00000000\nWhat does each 0 mean in this image?", ["A coloured pixel", "A background pixel", "A new row", "An error"], 1],
-  ["The same picture is saved as 4 × 4, 8 × 8 and 16 × 16. Which one shows the most detail?", ["4 × 4", "8 × 8", "16 × 16", "They are all the same"], 2],
-  ["How many pixels are in a 20 × 10 image?", ["100", "200", "30", "2,000"], 1],
-  ["A 800 × 600 image has how many pixels?", ["1,400", "48,000", "480,000", "4,800,000"], 2],
-  ["Why does a small image look blocky when it is enlarged?", ["The pixels get bigger and no new detail appears", "The computer adds extra detail", "The colours change", "The file becomes sharper"], 0],
-  ["To get a sharper picture, what do you need?", ["To zoom in", "A bigger screen", "More pixels when the picture is captured", "Fewer colours"], 2],
-  ["What does RGB stand for?", ["Red, Green, Blue", "Red, Grey, Black", "Right, Green, Blue", "Round, Green, Bright"], 0],
-  ["How many numbers does a colour pixel store in RGB?", ["1", "2", "3", "4"], 2],
-  ["In RGB, each number goes from what range?", ["0 to 9", "0 to 255", "0 to 100", "0 to 1000"], 1],
-  ["Which RGB values make white?", ["0, 0, 0", "0, 0, 255", "255, 255, 0", "255, 255, 255"], 3],
-  ["Which change gives an image the most detail?", ["A bigger screen", "Fewer colours", "Zooming in", "More pixels"], 3],
+  // Variables and Assignment
+  ["What is displayed by the following program?\n\na ← 7\nb ← 3\na ← a + b\nb ← a - b\nDISPLAY(a)\nDISPLAY(b)\n\nChoose the two values in the order they are displayed.", ["10 3", "10 7", "7 3", "10 10"], 1],
+  ["What is displayed by the following program?\n\nx ← 2\ny ← 5\nx ← x * y\ny ← x + y\nDISPLAY(x + y)", ["10", "15", "25", "35"], 2],
+  ["Which of the following best describes the statement x ← x + 1?", ["It compares x to x + 1 and displays TRUE or FALSE.", "It is an equation that can never be true.", "It displays the value of x plus 1 without changing x.", "It calculates one more than the current value of x and stores the result in x."], 3],
+  ["What is displayed by the following program?\n\nscore ← 12\nbonus ← 5\nscore ← score + bonus\nbonus ← score - 10\nscore ← bonus * 2\nDISPLAY(score)", ["14", "7", "17", "34"], 0],
+  ["What is displayed by the following program?\n\np ← 3\nq ← 4\nr ← 5\np ← p + q * r\nq ← p - q * 2\nr ← q - r + p\nDISPLAY(r)", ["28", "33", "38", "15"], 1],
 
-  // Audio / Sampling (slides 12, 13)
-  ["Is a vinyl record analog or digital?", ["Digital", "Analog", "Binary", "Neither"], 1],
-  ["Is an MP3 file analog or digital?", ["Analog", "Both", "Neither", "Digital"], 3],
-  ["Is an analogue clock with hands analog or digital?", ["Analog", "Digital", "Binary", "A list of numbers"], 0],
-  ["A 3-bit sound sample has the value 5. What is it in binary?", ["010", "110", "101", "111"], 2],
-  ["A 3-bit sound was stored as: 2, 5, 7, 5, 2, 0. Which sample has the highest value?", ["0", "7", "5", "2"], 1],
-  ["What does an ADC (analog-to-digital converter) do?", ["Plays sound", "Makes the wave louder", "Converts an analog signal to numbers", "Compresses a file"], 2]
+  // Math Expressions and Order of Operations
+  ["What is displayed by the following statement?\n\nDISPLAY(20 - 6 / 3 * 2 + 1)", ["11", "20", "17", "21"], 2],
+  ["What is displayed by the following statement?\n\nDISPLAY(37 MOD 8 + 2 * 3)", ["9", "15", "21", "11"], 3],
+  ["Which of the following expressions can be used to determine whether the integer n is even?", ["n MOD 2 = 0", "n MOD 2 = 1", "n / 2 = 0", "n MOD 0 = 2"], 0],
+  ["What is displayed by the following statement?\n\nDISPLAY(9 / 2 + 7 MOD 4)", ["6", "7", "7.5", "8.5"], 2],
+
+  // Swap Algorithms
+  ["A programmer wants to swap the values stored in variables a and b.\nWhich of the following code segments correctly swaps the values?", ["a ← b\nb ← a", "temp ← a\nb ← a\na ← temp", "a ← temp\ntemp ← b\nb ← a", "temp ← a\na ← b\nb ← temp"], 3],
+  ["What is displayed by the following program?\n\na ← 20\nb ← 8\ntemp ← a\na ← b\nb ← temp\na ← a + 5\nb ← b - 6\nDISPLAY(a)\nDISPLAY(b)\n\nChoose the two values in the order they are displayed.", ["13 14", "25 2", "14 13", "8 20"], 0],
+  ["What is displayed by the following program?\n\nx ← 6\ny ← 9\nz ← 12\ntemp ← y\ny ← x\nx ← z\nz ← temp\nDISPLAY(x)\nDISPLAY(y)\nDISPLAY(z)\n\nChoose the three values in the order they are displayed.", ["6 9 12", "12 6 9", "12 9 6", "9 12 6"], 1],
+  ["Consider the following code segment, which swaps two values without a temporary variable.\n\na ← 6\nb ← 4\na ← a + b\nb ← a - b\na ← a - b\n\nWhich of the following is true after the code segment is executed?", ["a is 10 and b is 4.", "a is 6 and b is 4.", "a is 4 and b is 6.", "a is 10 and b is 6."], 2],
+
+  // Boolean Expressions
+  ["What is displayed by the following statement?\n\nDISPLAY((22 MOD 7 = 1) OR (4 * 3 > 15))", ["TRUE", "FALSE", "1", "15"], 0],
+  ["What is displayed by the following statement?\n\nDISPLAY((5 * 4 > 18) AND ((25 MOD 4 = 2) OR (6 < 2)))", ["TRUE", "FALSE", "20", "The result cannot be determined."], 1],
+  ["A store gives a discount to a customer if the customer is a member AND (the customer spent at least $50 OR it is the customer's birthday).\nThe variables are member, spent and birthday.\nWhich expression correctly represents this rule?", ["member AND spent >= 50 OR birthday", "member OR (spent >= 50 AND birthday)", "(member AND spent >= 50) AND birthday", "member AND (spent >= 50 OR birthday)"], 3],
+  ["The variable n is assigned the value 12.\nWhich of the following expressions evaluates to TRUE?", ["n > 12", "n ≠ 12", "n >= 12", "NOT (n = 12)"], 2],
+  ["What is displayed by the following program?\n\na ← 4\nb ← 9\na ← a + b\nb ← a MOD 5\nDISPLAY((a > 10) AND (b ≠ 3))", ["TRUE", "13", "3", "FALSE"], 3],
+
+  // Bonus
+  ["BONUS 1: What is displayed by the following program?\n\nx ← 7\ny ← 12\ntemp ← x\nx ← y\ny ← temp\nx ← x MOD y\nDISPLAY((x < y) AND (y MOD 2 = 1))", ["TRUE", "FALSE", "5", "7"], 0],
+  ["BONUS 2: What is displayed by the following program?\n\na ← 10\nb ← 4\nc ← 6\na ← a - b * 2\nb ← a + c MOD 4\nc ← b * a - c\nDISPLAY((a = c) AND (b > a + c))", ["TRUE", "FALSE", "4", "2"], 1]
 ]
   }
 };
