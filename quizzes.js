@@ -89,8 +89,7 @@ const QUIZZES = {
   // Boolean Expressions
   ["What is displayed by the following statement?\n\nDISPLAY((22 MOD 7 = 1) OR (4 * 3 > 15))", ["TRUE", "FALSE", "1", "15"], 0],
   ["What is displayed by the following statement?\n\nDISPLAY((5 * 4 > 18) AND ((25 MOD 4 = 2) OR (6 < 2)))", ["TRUE", "FALSE", "20", "The result cannot be determined."], 1],
-  ["A store gives a discount to a customer if the customer is a member AND (the customer spent at least $50 OR it is the customer's birthday).\nThe variables are member, spent and birthday.\nWhich expression correctly represents this rule?", ["member AND spent >= 50 OR birthday", "member OR (spent >= 50 AND birthday)", "(member AND spent >= 50) AND birthday", "member AND (spent >= 50 OR birthday)"], 3],
-  ["The variable n is assigned the value 12.\nWhich of the following expressions evaluates to TRUE?", ["n > 12", "n ≠ 12", "n >= 12", "NOT (n = 12)"], 2],
+  ["What is displayed by the following program?\n\na ← 15\nb ← 4\nc ← a MOD b + 2\na ← a - c * 2\nb ← c + a MOD 3\nDISPLAY((a = c) AND NOT (b < 7))\nDISPLAY(NOT (a = c) OR (b MOD 2 = 0))\n\nChoose the two values in the order they are displayed.", ["TRUE TRUE", "FALSE TRUE", "FALSE FALSE", "TRUE FALSE"], 3],  ["The variable n is assigned the value 12.\nWhich of the following expressions evaluates to TRUE?", ["n > 12", "n ≠ 12", "n >= 12", "NOT (n = 12)"], 2],
   ["What is displayed by the following program?\n\na ← 4\nb ← 9\na ← a + b\nb ← a MOD 5\nDISPLAY((a > 10) AND (b ≠ 3))", ["TRUE", "13", "3", "FALSE"], 3],
 
   // Bonus
