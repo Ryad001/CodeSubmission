@@ -25,6 +25,7 @@
       <hr class="divider">
       <p class="qmeta" id="meta"></p>
       <p class="qtext" id="qtext"></p>
+      <img id="qimg" class="qimg" alt="" hidden>
       <div id="options"></div>
       <div class="row">
         <button type="button" id="prev">Back</button>
@@ -125,11 +126,18 @@
         bar.children[cur].scrollIntoView({ inline: "center", block: "nearest" });
       }
 
+      function showImg(src) {
+        const im = $("qimg");
+        if (src) { im.src = src; im.hidden = false; }
+        else { im.hidden = true; im.removeAttribute("src"); }
+      }
+
       function render() {
         const q = Q[cur];
         $("options").innerHTML = "";
         if (isFrq(cur)) {
           $("qtext").textContent = q.text;
+          showImg(q.img);
           const ta = document.createElement("textarea");
           ta.className = "frq-input";
           ta.placeholder = "Type your answer here...";
@@ -142,6 +150,7 @@
           $("options").appendChild(ta);
         } else {
           $("qtext").textContent = q[0];
+          showImg(q[3]);
           q[1].forEach((text, i) => {
             const b = document.createElement("button");
             b.type = "button";

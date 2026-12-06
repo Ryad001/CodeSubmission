@@ -17,7 +17,6 @@ const EXAMS = {
   7: {
     accessCode: "G7123",
     page: "quiz.html",   // Grade 7 now opens the MCQ quiz (questions live in quizzes.js)
-    info: "Copy both C++ codes below and paste them into Code::Blocks to fix the errors.",
     copy: [
       { label: "Copy Code 1 — Array & Sum",  text: () => CPP_CODE_1 },
       { label: "Copy Code 2 — Loop & Break", text: () => CPP_CODE_2 }
@@ -26,7 +25,6 @@ const EXAMS = {
   8: {
     accessCode: "G8456",
     page: "quiz.html",   // Grade 8 now opens the MCQ quiz (questions live in quizzes.js)
-    info: "Copy the exam starter code below, then paste it into your code editor to begin.",
     copy: [
       { label: "Copy Exam Code", text: () => GRADE8_EXAM_CODE }
     ]
@@ -34,10 +32,26 @@ const EXAMS = {
   9: {
     accessCode: "G9789",
     page: "quiz.html",   // Grade 9 now opens the MCQ quiz (questions live in quizzes.js)
-    info: "Write your solution in your editor, then paste it below and submit.",
+    copy: [
+      // Add starter code for Grade 9 when ready:
+      // { label: "Copy Exam Code", text: () => GRADE9_EXAM_CODE }
+    ]
+  },
+11: {
+    accessCode: "G11234",
+    page: "quiz.html",   // Grade 9 now opens the MCQ quiz (questions live in quizzes.js)
+    copy: [
+      // Add starter code for Grade 9 when ready:
+      // { label: "Copy Exam Code", text: () => GRADE9_EXAM_CODE }
+    ]
+  },
+  12: {
+    accessCode: "G12345",
+    page: "quiz.html",   // Grade 9 now opens the MCQ quiz (questions live in quizzes.js)
     copy: [
       // Add starter code for Grade 9 when ready:
       // { label: "Copy Exam Code", text: () => GRADE9_EXAM_CODE }
     ]
   }
 };
+
