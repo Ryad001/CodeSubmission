@@ -96,5 +96,83 @@ const QUIZZES = {
   ["BONUS 1: What is displayed by the following program?\n\nx ← 7\ny ← 12\ntemp ← x\nx ← y\ny ← temp\nx ← x MOD y\nDISPLAY((x < y) AND (y MOD 2 = 1))", ["TRUE", "FALSE", "5", "7"], 0],
   ["BONUS 2: What is displayed by the following program?\n\na ← 10\nb ← 4\nc ← 6\na ← a - b * 2\nb ← a + c MOD 4\nc ← b * a - c\nDISPLAY((a = c) AND (b > a + c))", ["TRUE", "FALSE", "4", "2"], 1]
 ]
+  },
+
+  11: {
+    title: "AP CSP Final Exam: Procedures and Procedural Abstraction",
+    graded: 18,
+    questions: [
+  // Tracing procedure calls, DISPLAY and RETURN
+  ["What is displayed by the following program?\n\nPROCEDURE showPair(word, n)\n{\n  DISPLAY(word)\n  DISPLAY(n)\n  DISPLAY(word)\n}\nshowPair(\"A\", 1)\nshowPair(\"B\", 2)\n\nChoose the values in the order they are displayed.", ["1 A 1 2 B 2", "A 1 A B 2 B", "A 1 B 2 A B", "A A 1 B B 2"], 1],
+  ["What is displayed by the following program?\n\nPROCEDURE first(x)\n{\n  DISPLAY(x)\n  DISPLAY(\"go\")\n}\nPROCEDURE second(a, b)\n{\n  first(b)\n  DISPLAY(a)\n}\nsecond(\"red\", \"blue\")\n\nChoose the values in the order they are displayed.", ["red blue go", "blue red go", "blue go red", "red go blue"], 2],
+  ["What is displayed by the following program?\n\nPROCEDURE test(a, b)\n{\n  DISPLAY(a)\n  RETURN(b)\n  DISPLAY(a + b)\n}\nDISPLAY(test(3, 7))\n\nChoose the values in the order they are displayed.", ["3 7", "3 10 7", "7", "3 7 10"], 0],
+  ["What is displayed by the following program?\n\nPROCEDURE calc(n)\n{\n  result ← n * 2\n  RETURN(result)\n}\ncalc(5)\nDISPLAY(calc(3))\n\nChoose the values in the order they are displayed.", ["10 6", "5 6", "10", "6"], 3],
+
+  // Procedural abstraction
+  ["Which of the following is a benefit of procedural abstraction?", ["It always makes a program run faster.", "It removes the need to document code.", "It reduces duplicated code by placing repeated steps in one procedure.", "It allows a programmer to use another person's code without giving credit."], 2],
+  ["The same 10 lines of code appear in five places in a program. Which is the best way to improve the program?", ["Delete four of the copies.", "Put the code in one procedure and call it five times.", "Create five separate procedures, each containing the 10 lines.", "Shorten the variable names in the copies."], 1],
+  ["A programmer calls a procedure written by another programmer without looking at how it works inside. Which best describes this?", ["The programmer is changing the procedure's internal workings.", "The programmer is copying the code to avoid using a procedure.", "The programmer is using data abstraction by creating a list.", "The programmer is using procedural abstraction by knowing what the procedure does without knowing how it does it."], 3],
+  ["A program uses separate variables name1, name2, name3, name4 and name5 to store five student names. Replacing them with one list called names is an example of what?", ["Managing complexity by treating many values as one structure", "Making the program run faster", "Shortening the variable names", "Removing the need for documentation"], 0],
+
+  // Generalizing procedures
+  ["Consider the following two procedures.\n\nPROCEDURE doubleIt(n)\n{\n  RETURN(n * 2)\n}\nPROCEDURE tripleIt(n)\n{\n  RETURN(n * 3)\n}\n\nWhich of the following is a generalization of both procedures?", ["multiply(n) returns n * 6", "add(n, k) returns n + k", "multiply(n, k) returns n * k", "multiply(k) returns k * 2"], 2],
+  ["The following procedure returns the sum of the numbers from 1 to 5.\n\nPROCEDURE sumToFive()\n{\n  total ← 0\n  count ← 1\n  REPEAT UNTIL (count > 5)\n  {\n    total ← total + count\n    count ← count + 1\n  }\n  RETURN(total)\n}\n\nWhich change generalizes it to return the sum of the numbers from 1 to any value max?", ["Add a parameter max and change the condition to max > 5", "Add a parameter max and change the condition to count > max", "Change the condition to total > 5", "Add a parameter max and change count ← 1 to count ← max"], 1],
+  ["A procedure should keep asking for input until the value x is between min and max, including min and max.\n\nPROCEDURE getRange(min, max)\n{\n  x ← INPUT()\n  REPEAT UNTIL (<MISSING CONDITION>)\n  {\n    x ← INPUT()\n  }\n  RETURN(x)\n}\n\nWhich of the following can replace <MISSING CONDITION>?", ["x ≥ min OR x ≤ max", "x ≤ min AND x ≥ max", "x = min AND x = max", "x ≥ min AND x ≤ max"], 3],
+
+  // Using existing procedures and libraries
+  ["Max(a, b) returns the larger of two numbers. Min(a, b) returns the smaller of two numbers.\n\nWhat is the value of the following expression?\n\nMax(Min(8, 6), Max(2, 3))", ["6", "8", "3", "2"], 0],
+  ["A teacher drops the lowest score and then finds the average of the remaining scores. The library has Sum(list), which returns the total of a list, Min(list), which returns the smallest value, and LENGTH(list), which returns the number of items.\n\nWhich expression correctly calculates the average of the scores list after the lowest score is dropped?", ["(Sum(scores) - Min(scores)) / LENGTH(scores)", "Sum(scores) / (LENGTH(scores) - 1)", "(Sum(scores) - Min(scores)) / (LENGTH(scores) - 1)", "Sum(scores) - Min(scores) / LENGTH(scores)"], 2],
+  ["substring(str, start, end) returns the characters from position start to position end, counting from 1. concat(str1, str2) joins two strings.\n\ns ← \"computer\"\nconcat(substring(s, 1, 3), substring(s, 6, 8))\n\nWhat is the result of the code above?", ["comuter", "comter", "computer", "comper"], 1],
+
+  // Debugging procedures
+  ["Consider the following procedure.\n\nPROCEDURE check(answer)\n{\n  IF (answer = \"yes\" AND answer = \"no\")\n  {\n    RETURN(\"invalid\")\n  }\n  RETURN(\"valid\")\n}\n\nThe programmer wants this procedure to sometimes return \"invalid\", but it always returns \"valid\". Why?", ["A variable cannot equal two different values at the same time, so the condition is always false.", "A RETURN statement cannot be used inside an IF statement.", "The procedure needs a second parameter.", "The AND should be replaced with NOT."], 0],
+  ["The following procedure should return true if n is a positive number, and false otherwise.\n\nPROCEDURE isPositive(n)\n{\n  IF (n > 0)\n  {\n    RETURN(false)\n  }\n  RETURN(true)\n}\n\nWhich change fixes the procedure?", ["Change n > 0 to n < 0", "Remove the second RETURN statement", "Change n > 0 to n ≥ 0", "Swap true and false in the two RETURN statements"], 3],
+  ["The procedure below should return \"minor\" for ageGroup(10), but it returns \"adult\".\n\nPROCEDURE ageGroup(age)\n{\n  result ← \"adult\"\n  IF (age ≥ 65)\n  {\n    result ← \"senior\"\n  }\n  RETURN(result)\n  IF (age < 18)\n  {\n    result ← \"minor\"\n  }\n  RETURN(result)\n}\n\nWhat is the problem?", ["The variable result is never set to \"adult\".", "The condition age < 18 should be age > 18.", "The first RETURN statement ends the procedure before the age < 18 check runs.", "The condition age ≥ 65 should be age ≤ 65."], 2],
+  ["Consider the following procedure.\n\nPROCEDURE mystery(number)\n{\n  REPEAT UNTIL (number ≤ 0)\n  {\n    number ← number - 2\n  }\n  RETURN(number = 0)\n}\n\nFor which value of number does mystery return true?", ["7", "4", "9", "5"], 1],
+
+  // Bonus
+  ["BONUS 1: A robot starts in the center of a 5 × 5 grid (Row 3, Column 3) facing up. Rows are numbered from the top and columns from the left. The robot runs the following code.\n\nPROCEDURE turnStep()\n{\n  ROTATE_RIGHT()\n  MOVE_FORWARD()\n}\nturnStep()\nturnStep()\nturnStep()\n\nWhere is the robot after the code runs?", ["Row 4, Column 3, facing left", "Row 4, Column 4, facing down", "Row 2, Column 3, facing left", "Row 3, Column 2, facing down"], 0],
+  ["BONUS 2: DrawLine(x1, y1, x2, y2) draws a line segment from (x1, y1) to (x2, y2). Consider the following code.\n\nstartX ← 2\nstartY ← 6\nendX ← 8\nendY ← 8\nREPEAT 4 TIMES\n{\n  endY ← endY - 2\n  DrawLine(startX, startY, endX, endY)\n}\n\nWhich are the end points of the four lines, in the order they are drawn?", ["(8, 8), (8, 6), (8, 4), (8, 2)", "(8, 8), (8, 8), (8, 8), (8, 8)", "(8, 6), (8, 4), (8, 2), (8, 0)", "(2, 6), (2, 4), (2, 2), (2, 0)"], 2]
+]
+  },
+
+  12: {
+    title: "AP CSP Final Exam: Procedures and Procedural Abstraction",
+    graded: 18,
+    questions: [
+  // Tracing procedure calls, DISPLAY and RETURN
+  ["What is displayed by the following program?\n\nPROCEDURE showPair(word, n)\n{\n  DISPLAY(word)\n  DISPLAY(n)\n  DISPLAY(word)\n}\nshowPair(\"A\", 1)\nshowPair(\"B\", 2)\n\nChoose the values in the order they are displayed.", ["1 A 1 2 B 2", "A 1 A B 2 B", "A 1 B 2 A B", "A A 1 B B 2"], 1],
+  ["What is displayed by the following program?\n\nPROCEDURE first(x)\n{\n  DISPLAY(x)\n  DISPLAY(\"go\")\n}\nPROCEDURE second(a, b)\n{\n  first(b)\n  DISPLAY(a)\n}\nsecond(\"red\", \"blue\")\n\nChoose the values in the order they are displayed.", ["red blue go", "blue red go", "blue go red", "red go blue"], 2],
+  ["What is displayed by the following program?\n\nPROCEDURE test(a, b)\n{\n  DISPLAY(a)\n  RETURN(b)\n  DISPLAY(a + b)\n}\nDISPLAY(test(3, 7))\n\nChoose the values in the order they are displayed.", ["3 7", "3 10 7", "7", "3 7 10"], 0],
+  ["What is displayed by the following program?\n\nPROCEDURE calc(n)\n{\n  result ← n * 2\n  RETURN(result)\n}\ncalc(5)\nDISPLAY(calc(3))\n\nChoose the values in the order they are displayed.", ["10 6", "5 6", "10", "6"], 3],
+
+  // Procedural abstraction
+  ["Which of the following is a benefit of procedural abstraction?", ["It always makes a program run faster.", "It removes the need to document code.", "It reduces duplicated code by placing repeated steps in one procedure.", "It allows a programmer to use another person's code without giving credit."], 2],
+  ["The same 10 lines of code appear in five places in a program. Which is the best way to improve the program?", ["Delete four of the copies.", "Put the code in one procedure and call it five times.", "Create five separate procedures, each containing the 10 lines.", "Shorten the variable names in the copies."], 1],
+  ["A programmer calls a procedure written by another programmer without looking at how it works inside. Which best describes this?", ["The programmer is changing the procedure's internal workings.", "The programmer is copying the code to avoid using a procedure.", "The programmer is using data abstraction by creating a list.", "The programmer is using procedural abstraction by knowing what the procedure does without knowing how it does it."], 3],
+  ["A program uses separate variables name1, name2, name3, name4 and name5 to store five student names. Replacing them with one list called names is an example of what?", ["Managing complexity by treating many values as one structure", "Making the program run faster", "Shortening the variable names", "Removing the need for documentation"], 0],
+
+  // Generalizing procedures
+  ["Consider the following two procedures.\n\nPROCEDURE doubleIt(n)\n{\n  RETURN(n * 2)\n}\nPROCEDURE tripleIt(n)\n{\n  RETURN(n * 3)\n}\n\nWhich of the following is a generalization of both procedures?", ["multiply(n) returns n * 6", "add(n, k) returns n + k", "multiply(n, k) returns n * k", "multiply(k) returns k * 2"], 2],
+  ["The following procedure returns the sum of the numbers from 1 to 5.\n\nPROCEDURE sumToFive()\n{\n  total ← 0\n  count ← 1\n  REPEAT UNTIL (count > 5)\n  {\n    total ← total + count\n    count ← count + 1\n  }\n  RETURN(total)\n}\n\nWhich change generalizes it to return the sum of the numbers from 1 to any value max?", ["Add a parameter max and change the condition to max > 5", "Add a parameter max and change the condition to count > max", "Change the condition to total > 5", "Add a parameter max and change count ← 1 to count ← max"], 1],
+  ["A procedure should keep asking for input until the value x is between min and max, including min and max.\n\nPROCEDURE getRange(min, max)\n{\n  x ← INPUT()\n  REPEAT UNTIL (<MISSING CONDITION>)\n  {\n    x ← INPUT()\n  }\n  RETURN(x)\n}\n\nWhich of the following can replace <MISSING CONDITION>?", ["x ≥ min OR x ≤ max", "x ≤ min AND x ≥ max", "x = min AND x = max", "x ≥ min AND x ≤ max"], 3],
+
+  // Using existing procedures and libraries
+  ["Max(a, b) returns the larger of two numbers. Min(a, b) returns the smaller of two numbers.\n\nWhat is the value of the following expression?\n\nMax(Min(8, 6), Max(2, 3))", ["6", "8", "3", "2"], 0],
+  ["A teacher drops the lowest score and then finds the average of the remaining scores. The library has Sum(list), which returns the total of a list, Min(list), which returns the smallest value, and LENGTH(list), which returns the number of items.\n\nWhich expression correctly calculates the average of the scores list after the lowest score is dropped?", ["(Sum(scores) - Min(scores)) / LENGTH(scores)", "Sum(scores) / (LENGTH(scores) - 1)", "(Sum(scores) - Min(scores)) / (LENGTH(scores) - 1)", "Sum(scores) - Min(scores) / LENGTH(scores)"], 2],
+  ["substring(str, start, end) returns the characters from position start to position end, counting from 1. concat(str1, str2) joins two strings.\n\ns ← \"computer\"\nconcat(substring(s, 1, 3), substring(s, 6, 8))\n\nWhat is the result of the code above?", ["comuter", "comter", "computer", "comper"], 1],
+
+  // Debugging procedures
+  ["Consider the following procedure.\n\nPROCEDURE check(answer)\n{\n  IF (answer = \"yes\" AND answer = \"no\")\n  {\n    RETURN(\"invalid\")\n  }\n  RETURN(\"valid\")\n}\n\nThe programmer wants this procedure to sometimes return \"invalid\", but it always returns \"valid\". Why?", ["A variable cannot equal two different values at the same time, so the condition is always false.", "A RETURN statement cannot be used inside an IF statement.", "The procedure needs a second parameter.", "The AND should be replaced with NOT."], 0],
+  ["The following procedure should return true if n is a positive number, and false otherwise.\n\nPROCEDURE isPositive(n)\n{\n  IF (n > 0)\n  {\n    RETURN(false)\n  }\n  RETURN(true)\n}\n\nWhich change fixes the procedure?", ["Change n > 0 to n < 0", "Remove the second RETURN statement", "Change n > 0 to n ≥ 0", "Swap true and false in the two RETURN statements"], 3],
+  ["The procedure below should return \"minor\" for ageGroup(10), but it returns \"adult\".\n\nPROCEDURE ageGroup(age)\n{\n  result ← \"adult\"\n  IF (age ≥ 65)\n  {\n    result ← \"senior\"\n  }\n  RETURN(result)\n  IF (age < 18)\n  {\n    result ← \"minor\"\n  }\n  RETURN(result)\n}\n\nWhat is the problem?", ["The variable result is never set to \"adult\".", "The condition age < 18 should be age > 18.", "The first RETURN statement ends the procedure before the age < 18 check runs.", "The condition age ≥ 65 should be age ≤ 65."], 2],
+  ["Consider the following procedure.\n\nPROCEDURE mystery(number)\n{\n  REPEAT UNTIL (number ≤ 0)\n  {\n    number ← number - 2\n  }\n  RETURN(number = 0)\n}\n\nFor which value of number does mystery return true?", ["7", "4", "9", "5"], 1],
+
+  // Bonus
+  ["BONUS 1: A robot starts in the center of a 5 × 5 grid (Row 3, Column 3) facing up. Rows are numbered from the top and columns from the left. The robot runs the following code.\n\nPROCEDURE turnStep()\n{\n  ROTATE_RIGHT()\n  MOVE_FORWARD()\n}\nturnStep()\nturnStep()\nturnStep()\n\nWhere is the robot after the code runs?", ["Row 4, Column 3, facing left", "Row 4, Column 4, facing down", "Row 2, Column 3, facing left", "Row 3, Column 2, facing down"], 0],
+  ["BONUS 2: DrawLine(x1, y1, x2, y2) draws a line segment from (x1, y1) to (x2, y2). Consider the following code.\n\nstartX ← 2\nstartY ← 6\nendX ← 8\nendY ← 8\nREPEAT 4 TIMES\n{\n  endY ← endY - 2\n  DrawLine(startX, startY, endX, endY)\n}\n\nWhich are the end points of the four lines, in the order they are drawn?", ["(8, 8), (8, 6), (8, 4), (8, 2)", "(8, 8), (8, 8), (8, 8), (8, 8)", "(8, 6), (8, 4), (8, 2), (8, 0)", "(2, 6), (2, 4), (2, 2), (2, 0)"], 2]
+]
   }
+
+
 };
