@@ -97,6 +97,48 @@ const QUIZZES = {
   ["BONUS 2: What is displayed by the following program?\n\na ← 10\nb ← 4\nc ← 6\na ← a - b * 2\nb ← a + c MOD 4\nc ← b * a - c\nDISPLAY((a = c) AND (b > a + c))", ["TRUE", "FALSE", "4", "2"], 1]
 ]
   },
+  10: {
+    title: "AP CSP Unit 3: Algorithms and Programming",
+    graded: 20,
+    questions: [
+  // Variables and MOD
+  ["What is displayed by the following program?\n\na ← 20\nb ← 9\na ← a + 1\nc ← a / 7\nDISPLAY(c)\nDISPLAY(a)\nDISPLAY(b)\n\nChoose the values in the order they are displayed.", ["3 21 9", "21 3 9", "3 9 21", "21 9 3"], 0],
+  ["What is displayed by the following program?\n\na ← 17 MOD 5\nb ← 3 MOD 8\nDISPLAY(a * b)", ["0", "2", "6", "3"], 2],
+
+  // RANDOM and probability
+  ["The following statement is run many times.\n\nDISPLAY(RANDOM(5, 14) ≤ 8)\n\nAbout what percent of the time will TRUE be displayed?", ["30%", "40%", "50%", "80%"], 1],
+  ["The following program should display TRUE about 70% of the time.\n\nx ← RANDOM(1, 10)\nIF (<MISSING CONDITION>)\n{\n  DISPLAY(\"TRUE\")\n}\nELSE\n{\n  DISPLAY(\"FALSE\")\n}\n\nWhich of the following can replace <MISSING CONDITION>?", ["x < 7", "x > 7", "x ≥ 7", "x ≤ 7"], 3],
+
+  // Loops
+  ["What is displayed by the following program?\n\nx ← 5\nREPEAT UNTIL (x ≤ 5)\n{\n  x ← x + 2\n}\nDISPLAY(x)", ["5", "7", "9", "The loop never ends."], 0],
+  ["What is displayed by the following program?\n\nx ← 1\nREPEAT 3 TIMES\n{\n  x ← x * 2\n  DISPLAY(x)\n}\n\nChoose the values in the order they are displayed.", ["8", "1 2 4", "2 4 8", "2 6 14"], 2],
+  ["What is displayed by the following program?\n\nx ← 0\nREPEAT 4 TIMES\n{\n  REPEAT 3 TIMES\n  {\n    x ← x + 2\n  }\n}\nDISPLAY(x)", ["6", "12", "14", "24"], 3],
+
+  // Selection and Boolean logic
+  ["What is displayed by the following program?\n\nx ← 5\ny ← 9\nIF (x > 7)\n{\n  DISPLAY(\"A\")\n}\nIF (x < y)\n{\n  DISPLAY(\"B\")\n}\nELSE\n{\n  DISPLAY(\"C\")\n}\n\nChoose the values in the order they are displayed.", ["A B", "B", "C", "B C"], 1],
+  ["How many times is \"x\" displayed by the following program?\n\na ← 2\nREPEAT 6 TIMES\n{\n  IF (a MOD 3 = 0)\n  {\n    DISPLAY(\"x\")\n  }\n  a ← a + 1\n}", ["2", "1", "3", "6"], 0],
+  ["Which of the following expressions evaluates to TRUE for every possible value of the Boolean variable A?", ["A AND NOT(A)", "A AND TRUE", "A OR NOT(A)", "NOT(A)"], 2],
+
+  // Algorithm concepts
+    // Algorithm concepts (College Board style)
+  ["A user is asked to enter a whole number. The user enters 5. The program then runs the following code.\n\nnum ← INPUT()\nb ← RANDOM(num, 6)\nc ← b - 6\nDISPLAY(c)\n\nWhich of the following could be displayed as a result?", ["-2", "1", "5", "-1"], 3],
+  ["A program must identify the file type of each of 10,000 files. Checking every byte of every file would take too long. Which of the following is an example of a heuristic that could make the program more efficient?", ["Reading only the first few bytes of each file to make a good guess at its type", "Reading every byte of every file to find its exact type", "Sorting the files by size before checking each one", "Copying every file to another folder before checking it"], 0],  // Procedures and parameters
+  ["What is displayed by the following program?\n\nDISPLAY(mystery(3, 5))\nPROCEDURE mystery(a, b)\n{\n  a ← a * 2\n  c ← a + b\n  RETURN(c)\n}", ["8", "11", "14", "6"], 1],
+  ["Consider the following procedure.\n\nPROCEDURE mystery(a, b)\n{\n  RETURN(a MOD b)\n}\n\nWhat is displayed by the following statement?\n\nDISPLAY(mystery(7, 3) + mystery(3, 7))", ["1", "3", "4", "10"], 2],
+  ["The procedure below should return 2 when it is called with mystery(6).\n\nPROCEDURE mystery(num)\n{\n  REPEAT UNTIL (<MISSING CONDITION>)\n  {\n    num ← num - 1\n  }\n  RETURN(num)\n}\n\nWhich of the following can replace <MISSING CONDITION>?", ["num < 2", "num > 2", "num = 3", "num < 3"], 3],
+
+  // Lists
+  ["What is displayed by the following program?\n\nlist ← [8, 12, 4, 16]\nsum ← 0\nFOR EACH item IN list\n{\n  sum ← sum + item\n}\nDISPLAY(sum / LENGTH(list))", ["10", "40", "12", "8"], 0],
+  ["Index positions in a list start at 1. What is displayed by the following program?\n\nx ← 14\narr ← [\"Sun\", \"Moon\", \"Star\"]\nDISPLAY(arr[(x - LENGTH(arr)) MOD 4])", ["Sun", "Star", "Moon", "The code causes an error."], 1],
+  ["A programmer writes code to find the largest value in a list that might contain only negative numbers. Which is the best way to start the variable max?", ["max ← 0", "max ← list[1]", "max ← LENGTH(list)", "max ← -1"], 1],
+  ["What are the contents of list2 after the following code runs?\n\nlist1 ← [3, 8, 15, 22, 7, 10]\nlist2 ← []\nFOR EACH item IN list1\n{\n  IF (item MOD 2 = 0 OR item MOD 5 = 0)\n  {\n    APPEND(list2, item)\n  }\n}", ["[10]", "[8, 22, 10]", "[8, 15, 22, 10]", "[15, 10]"], 2],
+  ["What is displayed by the following program?\n\nPROCEDURE countThem(list)\n{\n  x ← 0\n  FOR EACH item IN list\n  {\n    IF (item MOD 2 = 0 AND item MOD 5 = 0)\n    {\n      x ← x + 1\n    }\n  }\n  RETURN(x)\n}\nDISPLAY(countThem([4, 10, 15, 20, 30, 7]))", ["2", "4", "5", "3"], 3],
+
+  // Bonus
+  ["BONUS 1: What is displayed by the following program?\n\nPROCEDURE mystery(target, list)\n{\n  found ← false\n  FOR EACH item IN list\n  {\n    IF (item = target)\n    {\n      found ← true\n    }\n    ELSE\n    {\n      found ← false\n    }\n  }\n  RETURN(found)\n}\nDISPLAY(mystery(\"dog\", [\"cat\", \"dog\", \"fish\"]))", ["TRUE", "FALSE", "dog", "The procedure never ends."], 1],
+  ["BONUS 2: Consider the following procedure.\n\nPROCEDURE mystery(A, B)\n{\n  IF (A AND FALSE)\n  {\n    RETURN(TRUE)\n  }\n  IF (B OR TRUE)\n  {\n    RETURN(FALSE)\n  }\n  RETURN(TRUE)\n}\n\nWhich of the following describes the value returned?", ["FALSE no matter what A and B are", "TRUE no matter what A and B are", "TRUE only when A is TRUE", "FALSE only when B is TRUE"], 0]
+]
+  },
 
   11: {
     title: "AP CSP Final Exam: Procedures and Procedural Abstraction",
