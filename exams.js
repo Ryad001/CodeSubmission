@@ -34,6 +34,14 @@ const EXAMS = {
       // { label: "Copy Exam Code", text: () => GRADE9_EXAM_CODE }
     ]
   },
+  10: {
+    accessCode: "G10234",
+    page: "quiz.html",   // Grade 9 now opens the MCQ quiz (questions live in quizzes.js)
+    copy: [
+      // Add starter code for Grade 9 when ready:
+      // { label: "Copy Exam Code", text: () => GRADE9_EXAM_CODE }
+    ]
+  },
 11: {
     accessCode: "G11234",
     page: "quiz.html",   // Grade 9 now opens the MCQ quiz (questions live in quizzes.js)
