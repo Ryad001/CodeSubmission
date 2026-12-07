@@ -16,18 +16,15 @@ const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxxoI8VBse400Q4Pcww5
 const EXAMS = {
   7: {
     accessCode: "G7123",
-    page: "quiz.html",   // Grade 7 now opens the MCQ quiz (questions live in quizzes.js)
-    copy: [
-      { label: "Copy Code 1 — Array & Sum",  text: () => CPP_CODE_1 },
-      { label: "Copy Code 2 — Loop & Break", text: () => CPP_CODE_2 }
-    ]
+    page: "exam.html",   // Grade 7: code submission page (one box to paste code, no questions)
+    info: "Paste your code in the box below, then press Submit code.",
+    copy: []
   },
   8: {
     accessCode: "G8456",
-    page: "quiz.html",   // Grade 8 now opens the MCQ quiz (questions live in quizzes.js)
-    copy: [
-      { label: "Copy Exam Code", text: () => GRADE8_EXAM_CODE }
-    ]
+    page: "exam.html",   // Grade 8: code submission page (one box to paste code, no questions)
+    info: "Paste your code in the box below, then press Submit code.",
+    copy: []
   },
   9: {
     accessCode: "G9789",
@@ -54,4 +51,3 @@ const EXAMS = {
     ]
   }
 };
-
